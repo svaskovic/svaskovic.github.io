@@ -1,0 +1,401 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #07080d;
+  --fg: #eef0f6;
+  --muted: #9aa3b5;
+  --line: rgba(255, 255, 255, 0.09);
+  --glass: rgba(255, 255, 255, 0.035);
+  --accent: #4aa8ff;
+  /* deeper blues for filled buttons (keeps white text readable) */
+  --gradient: linear-gradient(135deg, #1671f8, #0e8ab8);
+  /* brighter blues for gradient text and photo rings */
+  --gradient-text: linear-gradient(135deg, #6cb2ff, #3fd9f5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 3rem, 64rem);
+  margin-inline: auto;
+}
+
+.slash {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Background (pure CSS) ---------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* faint grid that fades out toward the edges */
+body::before {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+
+/* soft blue glows */
+body::after {
+  background:
+    radial-gradient(40rem 28rem at 12% -5%, rgba(22, 113, 248, 0.26), transparent 70%),
+    radial-gradient(38rem 26rem at 88% 5%, rgba(10, 242, 241, 0.13), transparent 70%),
+    radial-gradient(50rem 30rem at 50% 115%, rgba(22, 113, 248, 0.12), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(0, 2rem, 0) scale(1.06);
+  }
+}
+
+/* ---------- Floating top bar ---------- */
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  background: rgba(7, 8, 13, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.avatar {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 2px;
+  background: var(--gradient-text);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 100rem;
+  background: var(--glass);
+  color: var(--fg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn.primary {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+/* ---------- Page 1: the teaser ---------- */
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mission {
+  max-width: 54rem;
+  font-size: clamp(2.1rem, 6.2vw, 4.75rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  animation: rise 0.9s ease-out both;
+}
+
+.mission em {
+  font-style: normal;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.cue:hover {
+  color: var(--fg);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.cue svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+/* ---------- Page 2: the story ---------- */
+.story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 6rem 0 3rem;
+}
+
+.title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.band {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--glass);
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label .slash {
+  margin-right: 0.3rem;
+}
+
+/* Engineer: icon tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.tiles li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  font-weight: 500;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tiles li:hover {
+  transform: translateY(-3px);
+  border-color: rgba(74, 168, 255, 0.5);
+}
+
+.tiles img {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+/* Consultant: pills */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pills li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 100rem;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.82rem;
+  color: #cfd6e4;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.pills li:hover {
+  border-color: var(--accent);
+  background: rgba(74, 168, 255, 0.1);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Entrepreneur: one short line */
+.note {
+  max-width: 46rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .band {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .story {
+    padding-top: 5.5rem;
+  }
+}
+
+/* phones: top-bar buttons become icon-only so the name still fits */
+@media (max-width: 560px) {
+  .top .btn span {
+    display: none;
+  }
+
+  .top .btn {
+    padding: 0.55rem;
+  }
+
+  .top .btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::after,
+  .mission,
+  .cue {
+    animation: none;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

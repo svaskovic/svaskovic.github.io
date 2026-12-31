@@ -4,130 +4,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slobodan Vaskovic</title>
-  <link rel="icon" type="image/x-icon" href="/public/images/svg/favicon.svg">
-  <link rel="stylesheet" href="/public/css/pico.min.css">
-  <link rel="stylesheet" href="/public/css/svc.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-
-
+  <title>Slobodan Vasković</title>
+  <meta name="description" content="Slobodan Vasković: engineer, consultant and entrepreneur working on smart metering and utility data analytics.">
+  <link rel="icon" type="image/svg+xml" href="/public/images/svg/favicon.svg">
+  <link rel="preload" as="image" href="/public/images/hero.jpg">
+  <link rel="stylesheet" href="/public/css/style.css">
 </head>
 
 <body>
 
-  <section class="hero">
-    <div class="container">
-      <div class="grid">
-        <div>
-          <h1>Slobodan Vasković</h1>
-          <h4>Engineer <span>ノ</span> Consultant <span>ノ</span> Entrepreneur</h4>
-        </div>
-      </div>
-      <li><a href="#learn-more" role="button" id="learn-more-btn">About me</a></li>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Slobodan Vasković</h1>
+      <p class="roles">Engineer <span class="slash">ノ</span> Consultant <span class="slash">ノ</span> Entrepreneur</p>
+      <a class="btn" href="#engineer">About me</a>
     </div>
-  </section>
+  </header>
 
-  <section id="learn-more">
-    <div class="container-fluid">
-      <div class="grid">
-        <div></div>
-        <article>
-          <h2><span>ノ</span> Engineer</h2>
-          <p>Engineering and technology is where it all started. </p>
-          <h3>Expertise</h3>
-          <ul class="eng_bullets">
-            <li><img src="/public/images/svg/smart-metering.svg"> Smart Metering</li>
-            <li><img src="/public/images/svg/ami.svg"> Advanced Metering Infrastructure</li>
-            <li><img src="/public/images/svg/mdm.svg"> Meter Data Management</li>
-            <li><img src="/public/images/svg/data-analytics.svg"> Data Analytics</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-fluid">
-      <div class="grid">
-        <article>
-          <h2><span>ノ</span> Consultant</h2>
-          <p>In 2025 I work as a consultant for electric, water and gas utilities around the world.</p>
-          <h3>Projects</h3>
-          <p class="tags">
-            <kbd>Tampa Electric</kbd>
-            <kbd>Alectra</kbd>
-            <kbd>Siemens</kbd>
-            <kbd>Honeywell</kbd>
-            <kbd>City of Groton</kbd>
-            <kbd>Coldwater Board of Public Utilities</kbd>
-            <kbd>City of Newark</kbd>
-            <kbd>Energy United</kbd>
-            <kbd>Cayman Island Utilities</kbd>
-            <kbd>Naperville</kbd>
-            <kbd>Riverside Public Utilities</kbd>
-            <kbd>Regional Water Authority</kbd>
-            <kbd>Holland Power</kbd>
-            <kbd>City of Saskatoon</kbd>
-            <kbd>Bermuda Electric</kbd>
-            <kbd>New Brunswick Power</kbd>
-            <kbd>Montana Electric</kbd>
-            <kbd>IESO</kbd>
-            <kbd>Nashville Electric</kbd>
-            <kbd>Alectra</kbd>
-            <kbd>London Hydro</kbd>
-            <kbd>New Brunswick Power</kbd>
-            +
-          </p>
-        </article>
-        <div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="my-mission">
-    <div class="container-fluid">
-      <div class="grid">
-        <div></div>
-        <article>
-          <h2><span>ノ</span> Entrepreneur</h2>
-          <p class="super-big-text">My mission is to <span>revolutionize the way electric, water and gas utilities consume and interact with their data</strong>.</p>
-          </article>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-fluid">
-      <div class="grid">
-        <article>
-          <h2><span>ノ</span> Get in touch</h2>
-          <p class="big-text"><br>Send me an <a href="slobo.vaskovic@gmail.com">email</a> if you are interested in working on a project or idea together.</p>
-        </article>
-        <div></div>
-      </div>
-    </div>
-  </section>
-
-  <script src="/public/js/scroll.js"></script>
-
-</body>
-
-<footer>
-  <div class="container ">
-    <div class="grid">
-      <div class="copyright">
-        Slobodan Vasković
-      </div>
-      <div>
-        <ul>
-          <li><a href="mailto:slobo.vaskovic@gmail.com"><i class="material-icons">mail_outline</i> Email</a></li>
-          <li><a target="_blank" href="https://www.linkedin.com/in/svaskovic/"><i
-                class="material-icons">person_outline</i> Linkedin</a></li>
-          <li><a href="/"><i class="material-icons">language</i> Website</a></li>
+  <main>
+    <section id="engineer">
+      <div class="wrap">
+        <span class="eyebrow"><span class="slash">ノ</span> Engineer</span>
+        <h2>Where it all started</h2>
+        <p class="lead">Engineering and technology is where it all started.</p>
+        <ul class="cards">
+          <li><img src="/public/images/svg/smart-metering.svg" alt="" width="36" height="36" loading="lazy">Smart Metering</li>
+          <li><img src="/public/images/svg/ami.svg" alt="" width="36" height="36" loading="lazy">Advanced Metering Infrastructure</li>
+          <li><img src="/public/images/svg/mdm.svg" alt="" width="36" height="36" loading="lazy">Meter Data Management</li>
+          <li><img src="/public/images/svg/data-analytics.svg" alt="" width="36" height="36" loading="lazy">Data Analytics</li>
         </ul>
       </div>
+    </section>
+
+    <section class="alt" id="consultant">
+      <div class="wrap">
+        <span class="eyebrow"><span class="slash">ノ</span> Consultant</span>
+        <h2>Utilities around the world</h2>
+        <p class="lead">I work as a consultant for electric, water and gas utilities around the world.</p>
+        <ul class="tags" aria-label="Projects">
+          <li>Tampa Electric</li>
+          <li>Alectra</li>
+          <li>Siemens</li>
+          <li>Honeywell</li>
+          <li>City of Groton</li>
+          <li>Coldwater Board of Public Utilities</li>
+          <li>City of Newark</li>
+          <li>Energy United</li>
+          <li>Cayman Island Utilities</li>
+          <li>Naperville</li>
+          <li>Riverside Public Utilities</li>
+          <li>Regional Water Authority</li>
+          <li>Holland Power</li>
+          <li>City of Saskatoon</li>
+          <li>Bermuda Electric</li>
+          <li>New Brunswick Power</li>
+          <li>Montana Electric</li>
+          <li>IESO</li>
+          <li>Nashville Electric</li>
+          <li>London Hydro</li>
+          <li class="more">and more</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dark" id="entrepreneur">
+      <div class="wrap">
+        <span class="eyebrow"><span class="slash">ノ</span> Entrepreneur</span>
+        <p class="mission">My mission is to <em>revolutionize the way electric, water and gas utilities consume and interact with their data.</em></p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <span class="eyebrow"><span class="slash">ノ</span> Get in touch</span>
+        <h2>Let's work together</h2>
+        <p class="lead">Send me an email if you are interested in working on a project or idea together.</p>
+        <p style="margin-top: 2rem"><a class="btn solid" href="mailto:slobo.vaskovic@gmail.com">Email me</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; Slobodan Vasković</div>
+      <ul>
+        <li>
+          <a href="mailto:slobo.vaskovic@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/svaskovic/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            LinkedIn
+          </a>
+        </li>
+      </ul>
     </div>
-  </div>
-</footer>
+  </footer>
+
+</body>
 
 </html>

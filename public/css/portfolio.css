@@ -8,7 +8,7 @@
   --accent: #4aa8ff;
   /* deeper blues for filled buttons (keeps white text readable) */
   --gradient: linear-gradient(135deg, #1671f8, #0e8ab8);
-  /* brighter blues for gradient text and the avatar ring */
+  /* brighter blues for gradient text and photo rings */
   --gradient-text: linear-gradient(135deg, #6cb2ff, #3fd9f5);
 }
 
@@ -32,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, p, ul {
+h1, h2, h3, p, ul {
   margin: 0;
 }
 
@@ -171,10 +171,20 @@ body::after {
   font-weight: 600;
 }
 
+.btn.large {
+  padding: 0.85rem 1.7rem;
+  font-size: 1rem;
+}
+
 .btn svg {
   width: 1.05rem;
   height: 1.05rem;
   fill: currentColor;
+}
+
+.btn.large svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 /* ---------- Page 1: the teaser ---------- */
@@ -190,9 +200,16 @@ body::after {
   align-items: center;
 }
 
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
 .mission {
-  max-width: 54rem;
-  font-size: clamp(2.1rem, 6.2vw, 4.75rem);
+  max-width: 36rem;
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -205,6 +222,18 @@ body::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.portrait {
+  width: clamp(14rem, 30vw, 22rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 4px;
+  background: var(--gradient-text);
+  box-shadow: 0 0 5rem rgba(22, 113, 248, 0.3);
+  animation: rise 0.9s 0.15s ease-out both;
 }
 
 @keyframes rise {
@@ -259,6 +288,14 @@ body::after {
   padding: 6rem 0 3rem;
 }
 
+.title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
 .band {
   display: grid;
   grid-template-columns: 13rem 1fr;
@@ -283,7 +320,7 @@ body::after {
   margin-right: 0.3rem;
 }
 
-h2 {
+h3 {
   font-size: 1.3rem;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -344,55 +381,50 @@ h2 {
   transform: translateY(-2px);
 }
 
-/* Entrepreneur: one big link */
-.feature {
+/* Entrepreneur: one short line */
+.note {
+  max-width: 30rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Page 3: contact ---------- */
+.contact {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 1.4rem;
-  border: 1px solid rgba(74, 168, 255, 0.35);
-  border-radius: 0.9rem;
-  background: rgba(74, 168, 255, 0.07);
-  font-size: 1.35rem;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  text-decoration: none;
-  transition: background 0.2s, border-color 0.2s;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
 }
 
-.feature:hover {
-  background: rgba(74, 168, 255, 0.14);
-  border-color: var(--accent);
+.contact h2 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 750;
 }
 
-.feature svg {
-  flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s;
-}
-
-.feature:hover svg {
-  transform: translateX(4px);
-}
-
-.feature small {
-  display: block;
-  margin-top: 0.1rem;
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--muted);
+.contact h2 em {
+  font-style: normal;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .portrait {
+    order: -1;
+    width: 11rem;
+  }
+
   .band {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -407,17 +439,17 @@ h2 {
   }
 }
 
-/* phones: contact buttons become icon-only so the name still fits */
+/* phones: top-bar buttons become icon-only so the name still fits */
 @media (max-width: 560px) {
-  .btn span {
+  .top .btn span {
     display: none;
   }
 
-  .btn {
+  .top .btn {
     padding: 0.55rem;
   }
 
-  .btn svg {
+  .top .btn svg {
     width: 1.15rem;
     height: 1.15rem;
   }
@@ -430,6 +462,7 @@ h2 {
 
   body::after,
   .mission,
+  .portrait,
   .cue {
     animation: none;
   }

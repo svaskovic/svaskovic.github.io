@@ -171,20 +171,10 @@ body::after {
   font-weight: 600;
 }
 
-.btn.large {
-  padding: 0.85rem 1.7rem;
-  font-size: 1rem;
-}
-
 .btn svg {
   width: 1.05rem;
   height: 1.05rem;
   fill: currentColor;
-}
-
-.btn.large svg {
-  width: 1.2rem;
-  height: 1.2rem;
 }
 
 /* ---------- Page 1: the teaser ---------- */
@@ -200,16 +190,9 @@ body::after {
   align-items: center;
 }
 
-.hero .wrap {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-}
-
 .mission {
-  max-width: 36rem;
-  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  max-width: 54rem;
+  font-size: clamp(2.1rem, 6.2vw, 4.75rem);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -222,18 +205,6 @@ body::after {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.portrait {
-  width: clamp(14rem, 30vw, 22rem);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  padding: 4px;
-  background: var(--gradient-text);
-  box-shadow: 0 0 5rem rgba(22, 113, 248, 0.3);
-  animation: rise 0.9s 0.15s ease-out both;
 }
 
 @keyframes rise {
@@ -389,42 +360,8 @@ h3 {
   letter-spacing: -0.01em;
 }
 
-/* ---------- Page 3: contact ---------- */
-.contact {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 2rem;
-}
-
-.contact h2 {
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  font-weight: 750;
-}
-
-.contact h2 em {
-  font-style: normal;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {
-  .hero .wrap {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .portrait {
-    order: -1;
-    width: 11rem;
-  }
-
   .band {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -462,7 +399,6 @@ h3 {
 
   body::after,
   .mission,
-  .portrait,
   .cue {
     animation: none;
   }

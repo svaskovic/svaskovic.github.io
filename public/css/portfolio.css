@@ -32,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, ul {
+h1, h2, p, ul {
   margin: 0;
 }
 
@@ -269,7 +269,7 @@ body::after {
 
 .band {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 10rem 1fr;
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem;
@@ -279,8 +279,7 @@ body::after {
 }
 
 .label {
-  margin-bottom: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -289,13 +288,6 @@ body::after {
 
 .label .slash {
   margin-right: 0.3rem;
-}
-
-h3 {
-  font-size: 1.3rem;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  font-weight: 650;
 }
 
 /* Engineer: icon tiles */
@@ -354,8 +346,8 @@ h3 {
 
 /* Entrepreneur: one short line */
 .note {
-  max-width: 30rem;
-  font-size: 1.2rem;
+  max-width: 46rem;
+  font-size: 1.1rem;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }

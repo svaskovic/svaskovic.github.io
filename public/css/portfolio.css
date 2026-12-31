@@ -5,10 +5,12 @@
   --muted: #9aa3b5;
   --line: rgba(255, 255, 255, 0.09);
   --card: rgba(255, 255, 255, 0.035);
-  --pink: #ff1fdb;
-  --coral: #ff7d7b;
+  --accent: #4aa8ff;
   --blue: #3fb6e0;
-  --gradient: linear-gradient(135deg, var(--pink), var(--coral));
+  /* deeper blues for filled buttons (keeps white text readable) */
+  --gradient: linear-gradient(135deg, #1671f8, #0e8ab8);
+  /* brighter blues for gradient text and the avatar ring */
+  --gradient-text: linear-gradient(135deg, #6cb2ff, #3fd9f5);
   --radius: 1rem;
 }
 
@@ -83,9 +85,9 @@ body::before {
 /* soft colour glows */
 body::after {
   background:
-    radial-gradient(40rem 28rem at 12% -5%, rgba(255, 31, 219, 0.22), transparent 70%),
-    radial-gradient(38rem 26rem at 88% 5%, rgba(16, 149, 193, 0.22), transparent 70%),
-    radial-gradient(50rem 30rem at 50% 115%, rgba(255, 125, 123, 0.10), transparent 70%);
+    radial-gradient(40rem 28rem at 12% -5%, rgba(22, 113, 248, 0.26), transparent 70%),
+    radial-gradient(38rem 26rem at 88% 5%, rgba(10, 242, 241, 0.13), transparent 70%),
+    radial-gradient(50rem 30rem at 50% 115%, rgba(22, 113, 248, 0.12), transparent 70%);
   animation: drift 18s ease-in-out infinite alternate;
 }
 
@@ -120,7 +122,7 @@ body::after {
 }
 
 .slash {
-  color: var(--pink);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -199,7 +201,7 @@ body::after {
   border-radius: 50%;
   object-fit: cover;
   padding: 3px;
-  background: var(--gradient);
+  background: var(--gradient-text);
 }
 
 .roles {
@@ -217,7 +219,7 @@ body::after {
 
 .hero h1 em {
   font-style: normal;
-  background: var(--gradient);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -318,14 +320,9 @@ h2 {
 }
 
 .projects li:hover {
-  border-color: var(--pink);
-  background: rgba(255, 31, 219, 0.07);
+  border-color: var(--accent);
+  background: rgba(74, 168, 255, 0.08);
   transform: translateY(-2px);
-}
-
-.projects li.more {
-  border-style: dashed;
-  color: var(--muted);
 }
 
 /* ---------- Mission ---------- */
@@ -338,7 +335,7 @@ h2 {
 
 .mission em {
   font-style: normal;
-  background: var(--gradient);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
